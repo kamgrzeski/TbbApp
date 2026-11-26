@@ -11,8 +11,8 @@
 	@include('beerwall.partials.styles')
 	<style>
 		/* Ustawienia tylko dla widoku 6 piw */
-		.row { padding: 1.2vh 0.5vw 1.4vh 1vw; }
-		.row.is-empty { min-height: 0; padding: 1.2vh 0.5vw 1.4vh 1vw; }
+		.row { padding: 1vh 0.5vw 1vh 1vw; }
+		.row.is-empty { min-height: 0; padding: 1vh 0.5vw 1vh 1vw; }
 		.mug { width: 6vh; height: 6vh; }
 		.beer-badge { width: 3.5vh; height: 4vh; font-size: 4vh; }
 		.name { font-size: 4.3vh; }
@@ -22,11 +22,14 @@
 		.stat .lbl { font-size: 1.8vh; }
 		.price { padding: 0.5vh 1vh; min-width: 7.5vw; }
 		.price .vol { font-size: 2.7vh; }
-		.price .amt { font-size: 5.7vh; }
+		.price .amt { font-size: 5.2vh; }
 		.list { gap: 1.2vh; margin: 0; justify-content: flex-start; }
 		/* Przekąski: ten sam odstęp co między piwami */
 		.snacks-section { margin-top: 1.2vh; }
 		.snacks-grid { gap: 1.2vh; }
+		.snack-card { padding: 0.3vh 0.8vw; }
+		.snack-name { font-size: 2.6vh; }
+		.snack-price { font-size: 4.8vh; }
 
 		/* Odznaki (PREMIERA, WKRÓTCE DOSTĘPNE, LIMITOWANA): absolutnie pozycjonowane w ramce,
 		   nie zmieniają paddingu ani wysokości wiersza */
