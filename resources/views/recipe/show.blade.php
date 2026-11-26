@@ -181,6 +181,13 @@
 								<p class="text-[12px] font-bold text-gray-400 uppercase mb-2">Zasyp</p>
 								@if($recipe->mashed_at)
 									<p class="text-orange-700 font-black text-lg leading-none">{{ $recipe->mashed_at->format('d.m.Y H:i') }}</p>
+										@unless($recipe->yeast_pitched_at)
+											<form action="{{ route('recipe.status', $recipe) }}" method="POST" class="mt-3" onsubmit="return confirm('Ustawić datę zasypu na teraz?')">
+												@csrf
+												<input type="hidden" name="type" value="mash_update">
+												<button type="submit" class="bg-white hover:bg-orange-100 text-orange-700 border border-orange-300 text-[11px] font-bold py-1 px-2 rounded-lg transition uppercase">Zaktualizuj datę na teraz</button>
+											</form>
+										@endunless
 								@elseif($recipe->yeast_pitched_at)
 									<p class="text-gray-400 text-[12px] font-bold uppercase">Brak daty zasypu</p>
 								@else

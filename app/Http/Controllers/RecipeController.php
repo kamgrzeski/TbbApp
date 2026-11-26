@@ -87,6 +87,10 @@ class RecipeController extends Controller
             }
         }
 
+        if ($type === 'mash_update' && $recipe->mashed_at && !$recipe->yeast_pitched_at) {
+            $recipe->mashed_at = now();
+        }
+
         if ($type === 'yeast' && !$recipe->mashed_at && !$recipe->yeast_pitched_at) {
             return back()->with('error', 'Najpierw wykonaj zasyp.');
         }
