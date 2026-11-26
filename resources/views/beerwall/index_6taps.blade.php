@@ -47,6 +47,7 @@
 
 <main class="page">
 	@include('beerwall.partials.closed_overlay')
+	@include('beerwall.partials.loader')
 
 	<section class="list" id="list">
 

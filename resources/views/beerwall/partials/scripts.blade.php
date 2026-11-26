@@ -22,6 +22,16 @@
     // Opcjonalny limit liczby pozycji (widok 6 kranów); brak = wszystkie piwa
     const tapLimit = {{ isset($tapLimit) ? (int) $tapLimit : 'null' }};
 
+    // Loader zasłania widok do czasu pierwszej odpowiedzi z Firebase (settings + beers),
+    // żeby przekąski nie pojawiały się przed listą piw
+    const loaderEl = document.getElementById('bw-loader');
+    const pendingLoads = new Set(['settings', 'beers']);
+    const finishLoad = (key) => {
+        pendingLoads.delete(key);
+        if (pendingLoads.size === 0) hideLoader();
+    };
+    const hideLoader = () => loaderEl?.classList.add('is-hidden');
+
     let closingSettings = null;
 
     const applyClosing = () => {
@@ -40,7 +50,8 @@
     onValue(ref(db, 'settings'), (snapshot) => {
         closingSettings = snapshot.val();
         applyClosing();
-    });
+        finishLoad('settings');
+    }, () => hideLoader()); // błąd odczytu: nie blokuj widoku na zawsze
 
     setInterval(applyClosing, 30000);
 
@@ -125,7 +136,8 @@
             `;
                 listContainer.appendChild(row);
         });
-    });
+        finishLoad('beers');
+    }, () => hideLoader()); // błąd odczytu: nie blokuj widoku na zawsze
 </script>
 
 <script>

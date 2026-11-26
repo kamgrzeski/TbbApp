@@ -14,6 +14,7 @@
 
 <main class="page">
 	@include('beerwall.partials.closed_overlay')
+	@include('beerwall.partials.loader')
 	<header class="header">
 		<div class="brand"><img src="https://twinbrothersbrewery.com/twinbrothers00_white.png" alt="Logo"></div>
 		<div class="title-center"><div class="rule">KARTA DOSTĘPNYCH PIW</div></div>
