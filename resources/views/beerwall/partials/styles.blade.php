@@ -72,14 +72,14 @@
             grid-template-columns: 6vh 2fr 12vw auto; 
             align-items: center;
             gap: 2vw;
-            padding: 1.5vh 0.5vw 1.5vh 1vw;
+            padding: 1.2vh 0.5vw 1.2vh 1vw;
             background: rgba(255,255,255,0.04);
             border: 1px solid var(--border);
             border-radius: var(--radius);
         }
 
         .row.is-end { opacity: 0.3; filter: grayscale(1); }
-        .row.is-empty { opacity: 0.2; min-height: 12vh; }
+        .row.is-empty { opacity: 0.2; min-height: 10.5vh; }
 
         .row.is-coming > *:not(.coming-soon-badge) {
             opacity: 0.4;
@@ -127,7 +127,7 @@
             border: 1px solid rgba(255, 192, 72, 0.3) !important;
         }
         .price .vol { font-size: 3.1vh; display: block; }
-        .price .amt { font-size: 6.9vh; font-weight: bold; color: var(--gold); }
+        .price .amt { font-size: 6.3vh; font-weight: bold; color: var(--gold); }
 
         /* Snacks */
         .snacks-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5vw; }
