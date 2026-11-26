@@ -79,6 +79,7 @@
         }
 
         .row.is-end { opacity: 0.3; filter: grayscale(1); }
+        .row.is-empty { opacity: 0.2; min-height: 12vh; }
 
         .row.is-coming > *:not(.coming-soon-badge) {
             opacity: 0.4;

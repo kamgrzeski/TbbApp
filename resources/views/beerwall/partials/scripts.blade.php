@@ -19,6 +19,9 @@
     const db = getDatabase(app);
     const beerRef = ref(db, 'beers');
 
+    // Opcjonalny limit liczby pozycji (widok 6 kranów); brak = wszystkie piwa
+    const tapLimit = {{ isset($tapLimit) ? (int) $tapLimit : 'null' }};
+
     let closingSettings = null;
 
     const applyClosing = () => {
@@ -46,11 +49,20 @@
         const listContainer = document.getElementById('list');
         listContainer.innerHTML = '';
 
-        if (data) {
-            const beersArray = Array.isArray(data) ? data : Object.values(data);
+        const beersArray = !data ? [] : (Array.isArray(data) ? data : Object.values(data));
+        // Przy tapLimit zawsze tyle pozycji; brakujące piwa to puste, wyszarzone miejsca
+        const slots = tapLimit
+            ? Array.from({ length: tapLimit }, (_, i) => beersArray[i] ?? null)
+            : beersArray;
 
-            beersArray.forEach((beer, index) => {
+        slots.forEach((beer, index) => {
                 const row = document.createElement('article');
+                if (!beer) {
+                    row.className = 'row is-empty';
+                    row.innerHTML = `<div class="mug"><div class="beer-badge">${index + 1}</div></div>`;
+                    listContainer.appendChild(row);
+                    return;
+                }
                 row.className = `row ${beer.is_ended ? 'is-end' : ''} ${beer.is_coming_soon ? 'is-coming' : ''}`;
 
                 // Logika odznak (badges)
@@ -112,15 +124,17 @@
                 </div>
             `;
                 listContainer.appendChild(row);
-            });
-        }
+        });
     });
 </script>
 
 <script>
     function tick() {
+        const timeEl = document.getElementById('time');
+        const dateEl = document.getElementById('date');
+        if (!timeEl || !dateEl) return; // widok bez zegara
         const d = new Date();
-        document.getElementById('time').textContent = d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+        timeEl.textContent = d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
         const months = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
         const days = ["Niedz.","Pon.","Wt.","Śr.","Czw.","Pt.","Sob."];
         document.getElementById('date').textContent = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;

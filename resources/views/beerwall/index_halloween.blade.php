@@ -49,7 +49,7 @@
 	</section>
 </main>
 
-@include('beerwall.partials.scripts')
+@include('beerwall.partials.scripts', ['tapLimit' => 4])
 
 @include('beerwall.seasonals.halloween')
 

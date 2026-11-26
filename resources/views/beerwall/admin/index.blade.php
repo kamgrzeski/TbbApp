@@ -47,6 +47,10 @@
 					   class="px-3 py-1.5 bg-green-50 border border-green-200 rounded-md text-green-700 font-semibold hover:bg-green-100 transition">
 						/bw-christmas
 					</a>
+					<a href="{{ route('beerwall.index-6taps') }}" target="_blank" rel="noopener"
+					   class="px-3 py-1.5 bg-indigo-50 border border-indigo-200 rounded-md text-indigo-700 font-semibold hover:bg-indigo-100 transition">
+						/bw-6taps
+					</a>
 				</div>
 
 				<a href="{{ route('beerwall.admin.settings.edit') }}"

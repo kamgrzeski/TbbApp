@@ -479,11 +479,15 @@
 				<div class="bg-blue-900 px-6 py-4 flex items-center justify-between">
 					<h3 class="text-white font-bold flex items-center">
 						<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
-						Poziom odfermentowania BLG
+						Poziom odfermentowania BRIX
 					</h3>
 					@php
+						$platoToBrix = fn($plato) => $plato * 1.04 - 0.04;
+
 						$latestReading = $recipe->gravityReadings->first();
-						$attenuation = ($blg > 0 && $latestReading) ? (($blg - $latestReading->value) / $blg) * 100 : 0;
+						$ogBrix = $platoToBrix($blg);
+						$fgBrix = $latestReading ? $platoToBrix($latestReading->value) : $ogBrix;
+						$attenuation = ($ogBrix > 0 && $latestReading) ? (($ogBrix - $fgBrix) / $ogBrix) * 100 : 0;
 
                         $og = $blg;
 						$fg = $latestReading ? $latestReading->value : $og;
@@ -518,8 +522,8 @@
 								@forelse($recipe->gravityReadings as $reading)
 									<div class="bg-white border border-blue-100 rounded-xl p-3 shadow-sm flex items-center space-x-4">
 										<div class="bg-blue-50 rounded-lg p-2">
-											<span class="text-blue-800 font-black text-lg">{{ number_format($reading->value, 2) }}</span>
-											<span class="text-blue-400 text-xs font-bold">°Blg</span>
+											<span class="text-blue-800 font-black text-lg">{{ number_format($platoToBrix($reading->value), 2) }}</span>
+											<span class="text-blue-400 text-xs font-bold">°Brix</span>
 										</div>
 										<div>
 											<p class="text-[10px] text-gray-400 uppercase font-bold">{{ $reading->created_at->format('d.m.Y') }}</p>

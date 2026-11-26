@@ -34,6 +34,12 @@ class BeerwallController extends Controller
             'beerwall' => $this->beerwallQueries->findAllOrderedByPosition(),
         ]);
     }
+    public function indexSixTaps()
+    {
+        return view('beerwall.index_6taps')->with([
+            'beerwall' => $this->beerwallQueries->findAllOrderedByPosition(),
+        ]);
+    }
     public function index()
     {
         $beers = $this->beerwallQueries->findAllOrderedByPosition();
