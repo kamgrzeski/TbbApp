@@ -72,7 +72,7 @@
             grid-template-columns: 6vh 2fr 12vw auto; 
             align-items: center;
             gap: 2vw;
-            padding: 1.5vh 0.5vw 1.5vh 1vw;
+            padding: 1.6vh 0.5vw 1.6vh 1vw;
             background: rgba(255,255,255,0.04);
             border: 1px solid var(--border);
             border-radius: var(--radius);
