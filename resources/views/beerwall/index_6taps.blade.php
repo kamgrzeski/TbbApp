@@ -11,7 +11,7 @@
 	@include('beerwall.partials.styles')
 	<style>
 		/* Ustawienia tylko dla widoku 6 piw */
-		.row { padding: 1.4vh 0.5vw 1.4vh 1vw; }
+		.row { padding: 1.6vh 0.5vw 1.6vh 1vw; }
 		.row.is-empty { min-height: 0; padding: 1vh 0.5vw 1vh 1vw; }
 		.mug { width: 6vh; height: 6vh; }
 		.beer-badge { width: 3.5vh; height: 4vh; font-size: 4vh; }
