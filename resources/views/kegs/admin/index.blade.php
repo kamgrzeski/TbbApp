@@ -355,6 +355,7 @@
                                 </h3>
                                 <p class="text-sm text-gray-500 mt-1">
                                     Stan pełnych i pustych kegów w chłodni według warek, wraz z litrażem i udziałem w puli.
+                                    Puste kegi są w jednej puli ogólnej ({{ $summary['empty'] }} szt.), nie są przypisane do warek.
                                 </p>
                             </div>
 							@php
@@ -385,6 +386,8 @@
 										<th class="px-4 py-2.5 text-left font-bold tracking-wider">Warka</th>
 										<th class="px-4 py-2.5 text-right font-bold tracking-wider">Pełne</th>
 										<th class="px-4 py-2.5 text-right font-bold tracking-wider">Litry</th>
+											<th class="px-4 py-2.5 text-right font-bold tracking-wider">Udział w puli</th>
+											<th class="px-4 py-2.5 text-right font-bold tracking-wider">Odejmij</th>
 									</tr>
 								</thead>
 								<tbody class="bg-white divide-y divide-gray-100">
@@ -403,11 +406,34 @@
 											</td>
 											<td class="px-4 py-3 text-right text-gray-700">
 												{{ number_format($coolerStock->full_kegs * \App\Services\KegStockService::KEG_CAPACITY_LITERS, 0, ',', ' ') }} L
+												</td>
+												<td class="px-4 py-3 text-right text-gray-700">
+													@php $sharePct = $summary['full'] > 0 ? round($coolerStock->full_kegs / $summary['full'] * 100, 1) : 0; @endphp
+													<div class="inline-flex items-center gap-2">
+														<div class="w-16 h-1.5 rounded-full bg-gray-200 overflow-hidden">
+															<div class="h-full bg-emerald-500 rounded-full" style="width: {{ $sharePct }}%;"></div>
+														</div>
+														<span class="tabular-nums w-14">{{ number_format($sharePct, 1, ',', ' ') }}%</span>
+													</div>
+												</td>
+												<td class="px-4 py-3 text-right">
+													<form method="POST" action="{{ route('kegs.admin.remove.store') }}" class="inline-flex items-center gap-2 justify-end"
+													      onsubmit="return confirm('Odjąć kegi tego piwa z chłodni? Puste kegi wrócą do puli.')">
+														@csrf
+														<input type="hidden" name="recipe_id" value="{{ $coolerStock->recipe_id }}">
+														<input type="number" name="quantity" value="1" min="1" max="{{ max(1, $coolerStock->full_kegs) }}"
+														       @disabled($coolerEmpty)
+														       class="w-16 rounded-md border-gray-300 text-sm text-right py-1 disabled:bg-gray-100">
+														<button type="submit" @disabled($coolerEmpty)
+														        class="px-3 py-1 rounded-md bg-red-600 text-white text-xs font-bold hover:bg-red-700 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed">
+															Odejmij
+														</button>
+													</form>
 											</td>
 										</tr>
 									@empty
 										<tr>
-											<td colspan="3" class="px-4 py-8 text-center text-sm text-gray-400">Brak kegów w chłodni.</td>
+											<td colspan="5" class="px-4 py-8 text-center text-sm text-gray-400">Brak kegów w chłodni.</td>
 										</tr>
 									@endforelse
 								</tbody>
