@@ -35,10 +35,6 @@
 			<div class="flex justify-between items-center flex-wrap gap-2">
 				<div class="flex flex-wrap items-center gap-2 text-sm">
 					<span class="text-gray-500 font-medium">Strony publiczne:</span>
-					<a href="{{ route('beerwall.index-front') }}" target="_blank" rel="noopener"
-					   class="px-3 py-1.5 bg-blue-50 border border-blue-200 rounded-md text-blue-700 font-semibold hover:bg-blue-100 transition">
-						/bw
-					</a>
 					<a href="{{ route('beerwall.index-6taps') }}" target="_blank" rel="noopener"
 					   class="px-3 py-1.5 bg-indigo-50 border border-indigo-200 rounded-md text-indigo-700 font-semibold hover:bg-indigo-100 transition">
 						/bw-6taps

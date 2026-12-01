@@ -16,12 +16,6 @@ class BeerwallController extends Controller
         private readonly BeerwallQueriesInterface $beerwallQueries,
     ) {}
 
-    public function indexFront()
-    {
-        return view('beerwall.index')->with([
-            'beerwall' => $this->beerwallQueries->findAllOrderedByPosition(),
-        ]);
-    }
     public function indexSixTaps()
     {
         return view('beerwall.index_6taps')->with([

@@ -101,7 +101,6 @@ Route::middleware(['auth'])->group(function () {
 
 });
 
-Route::get('/bw', [BeerWallController::class, 'indexFront'])->name('beerwall.index-front');
 Route::get('/bw-6taps', [BeerWallController::class, 'indexSixTaps'])->name('beerwall.index-6taps');
 Route::get('/bw-6taps-halloween', [BeerWallController::class, 'indexSixTapsHalloween'])->name('beerwall.index-6taps-halloween');
 Route::get('/bw-6taps-christmas', [BeerWallController::class, 'indexSixTapsChristmas'])->name('beerwall.index-6taps-christmas');
