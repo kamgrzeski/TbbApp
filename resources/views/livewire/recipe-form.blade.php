@@ -57,14 +57,14 @@
                         </div>
                         <div class="md:col-span-3">
                             <label class="block mb-1 text-sm font-bold text-gray-700">Liczba warek</label>
-                            <select wire:model.live="batch_count" class="block w-full rounded-md border border-blue-500 bg-white px-3 py-2 text-sm font-bold shadow-sm" {{ $this->isBatchCountLocked() ? 'disabled' : '' }}>
-                                <option value="1">1 warka (500L)</option>
-                                <option value="2">2 warki (1000L)</option>
+                            <select wire:change="setBatchCount($event.target.value)" class="block w-full rounded-md border border-blue-500 bg-white px-3 py-2 text-sm font-bold shadow-sm" {{ $this->isBatchCountLocked() ? 'disabled' : '' }}>
+                                <option value="1" {{ (int) $batch_count === 1 ? 'selected' : '' }}>1 warka (500L)</option>
+                                <option value="2" {{ (int) $batch_count === 2 ? 'selected' : '' }}>2 warki (1000L)</option>
                             </select>
                         </div>
                         <div class="md:col-span-2">
                             <label class="block mb-1 text-sm font-bold text-gray-700">Objętość (L)</label>
-                            <input type="text" class="block w-full rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-sm" value="{{ $this->stats['volume'] }}" readonly>
+                            <input type="number" step="1" min="1" wire:model.live="volume" class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block mb-1 text-sm font-bold text-gray-700">Wydajność (%)</label>
@@ -113,7 +113,7 @@
 
                     @foreach($this->visibleBatches() as $batchIdx)
                         <div class="mb-5 p-4 border-2 rounded-md bg-gray-50 shadow-sm {{ $batchIdx == 1 ? 'border-blue-500' : 'border-green-500' }}" wire:key="batch-{{ $batchIdx }}">
-                            <h4 class="text-lg font-bold mb-3 {{ $batchIdx == 1 ? 'text-blue-600' : 'text-green-600' }}">Zasyp Warka {{ $batchIdx }} (500L)</h4>
+                            <h4 class="text-lg font-bold mb-3 {{ $batchIdx == 1 ? 'text-blue-600' : 'text-green-600' }}">Zasyp Warka {{ $batchIdx }} ({{ number_format($this->perBatchVolume(), 0, ',', ' ') }}L)</h4>
 
                             <div class="overflow-x-auto mb-3">
                                 <table class="stack-mobile min-w-full text-sm bg-white border border-gray-300 align-middle">

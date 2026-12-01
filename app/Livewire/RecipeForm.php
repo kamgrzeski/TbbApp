@@ -31,6 +31,7 @@ class RecipeForm extends Component
     public $tank_number = 2;
     public $batch_count = 2;
     public $efficiency = 75;
+    public float $volume = 1000; // objętość całkowita (L), edytowalna
 
     public $yeast_pitch_temperature = 0;
     public $fermentation_temperature = 0;
@@ -60,6 +61,7 @@ class RecipeForm extends Component
             $this->fermentation_temperature = $recipe->fermentation_temperature;
             $this->akcpa_blg = $recipe->akcpa_blg;
             $this->efficiency = $recipe->efficiency ?? 75;
+            $this->volume = (float) ($recipe->volume ?: $recipe->batch_count * 500);
 
             if (is_array($recipe->gopos_item_ids)) {
                 $this->gopos_item_ids = implode(', ', $recipe->gopos_item_ids);
@@ -84,11 +86,26 @@ class RecipeForm extends Component
                 'is_active' => (bool)$h->is_active,
             ])->toArray();
         } else {
+            $this->volume = $this->batch_count * 500;
             $this->addMalt(1);
             $this->addMalt(2);
             $this->addHop(1);
             $this->addHop(2);
         }
+    }
+
+    // Zmiana liczby warek resetuje objętość do domyślnej (500 L na warkę)
+    public function setBatchCount($count): void
+    {
+        $this->batch_count = (int) $count;
+        $this->volume = $this->batch_count * 500;
+    }
+
+    public function perBatchVolume(): float
+    {
+        $count = (int) $this->batch_count;
+
+        return $count > 0 ? (float) $this->volume / $count : 0;
     }
 
     public function addMalt($batch, $name = '', $kg = 0)
@@ -141,7 +158,7 @@ class RecipeForm extends Component
     #[Computed]
     public function stats()
     {
-        $vBatch = 500;
+        $vBatch = $this->perBatchVolume();
         $eff = (float)$this->efficiency / 100;
 
         $data = [
@@ -175,7 +192,7 @@ class RecipeForm extends Component
         $blg2 = ($vBatch > 0) ? ($data[2]['ext_sum'] / $vBatch * 100 * $eff) : 0;
 
         $totalKg = $data[1]['kg'] + ($this->batch_count == 2 ? $data[2]['kg'] : 0);
-        $totalVol = $this->batch_count * $vBatch;
+        $totalVol = (float) $this->volume;
         $totalExt = $data[1]['ext_sum'] + ($this->batch_count == 2 ? $data[2]['ext_sum'] : 0);
         $totalBlg = ($totalVol > 0) ? ($totalExt / $totalVol * 100 * $eff) : 0;
 
@@ -263,6 +280,7 @@ class RecipeForm extends Component
             'recipe_name' => 'required|string|max:255',
             'style' => 'nullable|string|max:100',
             'efficiency' => 'required|numeric|between:0,100',
+            'volume' => 'required|numeric|min:1',
             'malts' => 'required|array|min:1',
             'akcpa_blg' => 'nullable|numeric|min:0',
             'gopos_item_ids' => 'nullable|string'
@@ -285,7 +303,7 @@ class RecipeForm extends Component
                 'tank_number' => $this->tank_number,
                 'name'        => $this->recipe_name,
                 'style'       => trim((string) $this->style) ?: null,
-                'volume'      => $this->batch_count * 500,
+                'volume'      => $this->volume,
                 'efficiency'  => $this->efficiency,
                 'blg'         => round($this->stats['total_blg'], 1),
                 'batch_count' => $this->batch_count,
