@@ -39,17 +39,17 @@
 					   class="px-3 py-1.5 bg-blue-50 border border-blue-200 rounded-md text-blue-700 font-semibold hover:bg-blue-100 transition">
 						/bw
 					</a>
-					<a href="{{ route('beerwall.index-hallowen') }}" target="_blank" rel="noopener"
-					   class="px-3 py-1.5 bg-orange-50 border border-orange-200 rounded-md text-orange-700 font-semibold hover:bg-orange-100 transition">
-						/bw-halloween
-					</a>
-					<a href="{{ route('beerwall.index-christmas') }}" target="_blank" rel="noopener"
-					   class="px-3 py-1.5 bg-green-50 border border-green-200 rounded-md text-green-700 font-semibold hover:bg-green-100 transition">
-						/bw-christmas
-					</a>
 					<a href="{{ route('beerwall.index-6taps') }}" target="_blank" rel="noopener"
 					   class="px-3 py-1.5 bg-indigo-50 border border-indigo-200 rounded-md text-indigo-700 font-semibold hover:bg-indigo-100 transition">
 						/bw-6taps
+					</a>
+					<a href="{{ route('beerwall.index-6taps-halloween') }}" target="_blank" rel="noopener"
+					   class="px-3 py-1.5 bg-orange-50 border border-orange-200 rounded-md text-orange-700 font-semibold hover:bg-orange-100 transition">
+						/bw-6taps-halloween
+					</a>
+					<a href="{{ route('beerwall.index-6taps-christmas') }}" target="_blank" rel="noopener"
+					   class="px-3 py-1.5 bg-green-50 border border-green-200 rounded-md text-green-700 font-semibold hover:bg-green-100 transition">
+						/bw-6taps-christmas
 					</a>
 				</div>
 

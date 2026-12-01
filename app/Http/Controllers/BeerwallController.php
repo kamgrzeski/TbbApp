@@ -22,21 +22,21 @@ class BeerwallController extends Controller
             'beerwall' => $this->beerwallQueries->findAllOrderedByPosition(),
         ]);
     }
-    public function indexHalloween()
-    {
-        return view('beerwall.index_halloween')->with([
-            'beerwall' => $this->beerwallQueries->findAllOrderedByPosition(),
-        ]);
-    }
-    public function indexChristmas()
-    {
-        return view('beerwall.index_christmas')->with([
-            'beerwall' => $this->beerwallQueries->findAllOrderedByPosition(),
-        ]);
-    }
     public function indexSixTaps()
     {
         return view('beerwall.index_6taps')->with([
+            'beerwall' => $this->beerwallQueries->findAllOrderedByPosition(),
+        ]);
+    }
+    public function indexSixTapsHalloween()
+    {
+        return view('beerwall.index_6taps_halloween')->with([
+            'beerwall' => $this->beerwallQueries->findAllOrderedByPosition(),
+        ]);
+    }
+    public function indexSixTapsChristmas()
+    {
+        return view('beerwall.index_6taps_christmas')->with([
             'beerwall' => $this->beerwallQueries->findAllOrderedByPosition(),
         ]);
     }
