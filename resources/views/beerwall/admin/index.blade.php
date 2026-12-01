@@ -186,7 +186,17 @@
 													Edytuj
 												</a>
 
-												<form action="{{ route('beerwall.admin.destroy', $beer) }}" method="POST" onsubmit="return confirm('Czy na pewno chcesz usunąć {{ $beer->beer_name }} z karty?');">
+												<form action="{{ route('beerwall.admin.status', $beer) }}" method="POST">
+														@csrf
+														@method('PATCH')
+														<input type="hidden" name="type" value="ended">
+														<button type="submit" title="{{ $beer->is_ended ? 'Przywróć piwo na kran' : 'Oznacz piwo jako wyprzedane' }}"
+														        class="w-full text-left px-4 py-3 text-sm font-medium {{ $beer->is_ended ? 'text-emerald-700 hover:bg-emerald-50' : 'text-gray-700 hover:bg-gray-50' }}">
+															{{ $beer->is_ended ? 'Przywróć na kran' : 'Wyprzedane' }}
+														</button>
+													</form>
+
+													<form action="{{ route('beerwall.admin.destroy', $beer) }}" method="POST" onsubmit="return confirm('Czy na pewno chcesz usunąć {{ $beer->beer_name }} z karty?');">
 													@csrf
 													@method('DELETE')
 													<button type="submit" title="Usuń piwo"
