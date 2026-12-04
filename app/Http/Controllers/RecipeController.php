@@ -91,6 +91,13 @@ class RecipeController extends Controller
             $recipe->mashed_at = now();
         }
 
+        if ($type === 'yeast_update' && $recipe->yeast_pitched_at && !$recipe->primary_fermentation_start) {
+            $validated = $request->validate(['yeast_pitched_at' => ['nullable', 'date']]);
+            $recipe->yeast_pitched_at = !empty($validated['yeast_pitched_at'])
+                ? \Carbon\Carbon::parse($validated['yeast_pitched_at'])
+                : now();
+        }
+
         if ($type === 'yeast' && !$recipe->mashed_at && !$recipe->yeast_pitched_at) {
             return back()->with('error', 'Najpierw wykonaj zasyp.');
         }

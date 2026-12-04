@@ -203,10 +203,27 @@
 								@endif
 							</div>
 
-							<div class="p-2 md:p-3 border rounded-xl h-full {{ $recipe->yeast_pitched_at ? 'bg-amber-50 border-amber-200' : 'bg-gray-50 border-dashed' }}">
+							<div class="p-2 md:p-3 border rounded-xl h-full {{ $recipe->yeast_pitched_at ? 'bg-amber-50 border-amber-200' : 'bg-gray-50 border-dashed' }}" x-data="{ editing: false }">
 							<p class="text-[12px] font-bold text-gray-400 uppercase mb-2">Zadanie drożdży</p>
 							@if($recipe->yeast_pitched_at)
 								<p class="text-amber-700 font-black text-lg leading-none">{{ $recipe->yeast_pitched_at->format('d.m.Y H:i') }}</p>
+								@unless($recipe->primary_fermentation_start)
+									<div x-data="{ open: false }" class="mt-3 space-y-2 text-center">
+										<div class="flex flex-wrap justify-center gap-2">
+											<button type="button" x-show="!open" @click="open = true" class="bg-white hover:bg-amber-100 text-amber-700 border border-amber-300 text-[11px] font-bold py-1 px-2 rounded-lg transition uppercase">Zaktualizuj datę</button>
+										</div>
+										<form x-show="open" x-cloak action="{{ route('recipe.status', $recipe) }}" method="POST" class="space-y-2">
+											@csrf
+											<input type="hidden" name="type" value="yeast_update">
+											<input type="datetime-local" name="yeast_pitched_at" value="{{ $recipe->yeast_pitched_at->format('Y-m-d\TH:i') }}"
+												   class="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm shadow-sm">
+											<div class="flex gap-2">
+												<button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Zapisz</button>
+												<button type="button" @click="open = false" class="bg-white border border-gray-300 text-gray-600 text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Anuluj</button>
+											</div>
+										</form>
+									</div>
+								@endunless
 							@else
 								<form action="{{ route('recipe.status', $recipe) }}" method="POST">
 									@csrf
