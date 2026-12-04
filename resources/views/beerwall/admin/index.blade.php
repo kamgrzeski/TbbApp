@@ -261,7 +261,7 @@
 													</span>
 													<span class="text-gray-300">•</span>
 													<span class="inline-flex items-center gap-1">
-														<span class="font-semibold text-gray-700">{{ $beer->beer_alc ?? '-' }}%</span> alk.
+														<span class="font-semibold text-gray-700">~{{ $beer->beer_alc ?? '-' }}%</span> alk.
 													</span>
 												</div>
 											</div>

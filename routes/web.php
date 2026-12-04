@@ -39,6 +39,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/recipe/{recipe}/status', [RecipeController::class, 'updateStatus'])->name('recipe.status');
     Route::post('/recipe/{recipe}/archive', [RecipeController::class, 'toggleArchive'])->name('recipe.archive');
     Route::post('/recipe/{recipe}/gravity', [RecipeController::class, 'storeGravity'])->name('gravity.store');
+    Route::patch('/recipe/{recipe}/parameter', [RecipeController::class, 'updateParameter'])->name('recipe.parameter');
     Route::get('/recipe/{recipe}/edit', [RecipeController::class, 'edit'])->name('recipe.edit');
     Route::get('/recipe/{recipe}/clone', [RecipeController::class, 'clone'])->name('recipe.clone');
     Route::patch('/recipe/{recipe}', [RecipeController::class, 'update'])->name('recipe.update');

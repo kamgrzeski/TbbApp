@@ -288,69 +288,171 @@
 				</div>
 
 				<div class="p-4 md:p-6 no-print">
-					<div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-6">
+					<div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
 
-						<div class="relative group p-3 md:p-5 bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-xl md:rounded-2xl transition-all shadow-sm">
-							<p class="text-[12px] md:text-xs font-black text-blue-600 uppercase tracking-tighter md:tracking-wider mb-1">
+						<div class="relative group p-2 md:p-3 bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-xl md:rounded-2xl transition-all shadow-sm">
+							<p class="text-[12px] md:text-xs font-black text-blue-600 uppercase tracking-tighter md:tracking-wider mb-0.5">
 								Objętość
 							</p>
 							<div class="flex items-baseline">
-                    <span class="text-xl md:text-3xl font-black text-gray-900">
+                    <span class="text-lg md:text-2xl font-black text-gray-900">
                         {{ $recipe->volume }}
                     </span>
 								<span class="ml-1 text-sm md:text-xl font-bold text-gray-500">L</span>
 							</div>
 						</div>
 
-						<div class="relative group p-3 md:p-5 bg-gradient-to-br from-emerald-50 to-white border border-emerald-100 rounded-xl md:rounded-2xl transition-all shadow-sm">
-							<p class="text-[12px] md:text-xs font-black text-emerald-600 uppercase tracking-tighter md:tracking-wider mb-1">
+						<div class="relative group p-2 md:p-3 bg-gradient-to-br from-emerald-50 to-white border border-emerald-100 rounded-xl md:rounded-2xl transition-all shadow-sm">
+							<p class="text-[12px] md:text-xs font-black text-emerald-600 uppercase tracking-tighter md:tracking-wider mb-0.5">
 								Wydajność
 							</p>
 							<div class="flex items-baseline">
-                    <span class="text-xl md:text-3xl font-black text-gray-900">
+                    <span class="text-lg md:text-2xl font-black text-gray-900">
                         {{ $recipe->efficiency }}
                     </span>
 								<span class="ml-1 text-sm md:text-xl font-bold text-gray-500">%</span>
 							</div>
 						</div>
 
-						<div class="relative group p-3 md:p-5 bg-gradient-to-br from-amber-50 to-white border border-amber-100 rounded-xl md:rounded-2xl transition-all shadow-sm">
-							<p class="text-[12px] md:text-xs font-black text-amber-600 uppercase tracking-tighter md:tracking-wider mb-1">
-								Gęstość
-							</p>
-							<div class="flex flex-col">
-                    <span class="text-lg md:text-2xl font-black text-gray-900 leading-none">
-                        {{ number_format($blg, 1) }}
-                        <small class="text-[12px] md:text-sm font-bold text-gray-400 ml-0.5">°Blg</small>
-                    </span>
-								<span class="text-[9px] md:text-xs font-bold text-amber-500 mt-1">
-                        {{ number_format($brix, 1) }}°Brix
-                    </span>
+						<div class="relative group p-2 md:p-3 bg-gradient-to-br from-amber-50 to-white border border-amber-100 rounded-xl md:rounded-2xl transition-all shadow-sm"
+							x-data="{ editing: false, blg: '{{ number_format((float) $blg, 2, '.', '') }}', brix: '{{ number_format((float) $brix, 2, '.', '') }}' }">
+							<div class="flex items-center justify-between mb-0.5">
+								<p class="text-[12px] md:text-xs font-black text-amber-600 uppercase tracking-tighter md:tracking-wider">
+									Gęstość
+								</p>
+								<button type="button" x-show="!editing" @click="editing = true"
+										class="no-print text-[10px] font-black uppercase text-amber-700 hover:underline">Edytuj</button>
 							</div>
+
+							<div x-show="!editing" class="flex flex-col gap-1.5">
+								<div class="flex items-baseline gap-1">
+									<span class="text-base md:text-xl font-black text-gray-900 leading-none">{{ number_format($blg, 1) }}</span>
+									<span class="text-[11px] md:text-sm font-bold text-gray-400">°Blg</span>
+								</div>
+								<div class="flex items-baseline gap-1">
+									<span class="text-xs md:text-sm font-black text-amber-600 leading-none">{{ number_format($brix, 1) }}</span>
+									<span class="text-[10px] md:text-xs font-bold text-amber-500">°Brix</span>
+								</div>
+							</div>
+
+							<form x-show="editing" x-cloak method="POST" action="{{ route('recipe.parameter', $recipe) }}" class="space-y-2">
+								@csrf
+								@method('PATCH')
+								<input type="hidden" name="field" value="blg">
+								<input type="hidden" name="value" :value="blg">
+
+								<div class="flex items-center gap-1">
+									<input type="number" step="0.01" min="0" max="100" x-model="blg"
+										   @input="brix = ((parseFloat(blg) || 0) * 1.04 - 0.04).toFixed(2)"
+										   class="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm shadow-sm">
+									<span class="text-xs font-bold text-gray-500">°Blg</span>
+								</div>
+								<div class="flex items-center gap-1">
+									<input type="number" step="0.01" x-model="brix"
+										   @input="blg = (((parseFloat(brix) || 0) + 0.04) / 1.04).toFixed(2)"
+										   class="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm shadow-sm">
+									<span class="text-xs font-bold text-amber-600">°Brix</span>
+								</div>
+
+								<div class="flex gap-2">
+									<button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Zapisz</button>
+									<button type="button" @click="editing = false" class="bg-white border border-gray-300 text-gray-600 text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Anuluj</button>
+								</div>
+							</form>
 						</div>
 
-						<div class="relative group p-3 md:p-5 bg-purple-100 border border-purple-300 rounded-xl md:rounded-2xl transition-all shadow-sm">
-							<p class="text-[12px] md:text-xs font-black text-purple-700 uppercase tracking-tighter md:tracking-wider mb-1">
-								Temp. zadania drożdży
-							</p>
-
-							<div class="flex items-baseline">
-        <span class="text-xl md:text-3xl font-black text-purple-950">
-            {{ round($recipe->yeast_pitch_temperature, 2) ?? '—' }}
-        </span>
-
-								<span class="ml-1 text-sm md:text-xl font-bold text-purple-600">
-            °C
-        </span>
+						<div class="relative group p-2 md:p-3 bg-purple-100 border border-purple-300 rounded-xl md:rounded-2xl transition-all shadow-sm"
+							x-data="{ editing: false }">
+							<div class="flex items-center justify-between mb-0.5">
+								<p class="text-[12px] md:text-xs font-black text-purple-700 uppercase tracking-tighter md:tracking-wider">
+									Temp. zadania drożdży
+								</p>
+								<button type="button" x-show="!editing" @click="editing = true"
+										class="no-print text-[10px] font-black uppercase text-purple-700 hover:underline">Edytuj</button>
 							</div>
+
+							<div x-show="!editing" class="flex items-baseline">
+								<span class="text-lg md:text-2xl font-black text-purple-950">
+									{{ $recipe->yeast_pitch_temperature !== null ? round($recipe->yeast_pitch_temperature, 2) : '—' }}
+								</span>
+								<span class="ml-1 text-sm md:text-xl font-bold text-purple-600">°C</span>
+							</div>
+
+							<form x-show="editing" x-cloak method="POST" action="{{ route('recipe.parameter', $recipe) }}" class="space-y-2">
+								@csrf
+								@method('PATCH')
+								<input type="hidden" name="field" value="yeast_pitch_temperature">
+								<div class="flex items-center gap-1">
+									<input type="number" name="value" step="0.1" min="-5" max="50"
+										   value="{{ $recipe->yeast_pitch_temperature }}"
+										   class="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm shadow-sm">
+									<span class="text-xs font-bold text-purple-600">°C</span>
+								</div>
+								<div class="flex gap-2">
+									<button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Zapisz</button>
+									<button type="button" @click="editing = false" class="bg-white border border-gray-300 text-gray-600 text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Anuluj</button>
+								</div>
+							</form>
 						</div>
 
-						<div class="relative group p-3 md:p-5 bg-cyan-100 border border-cyan-300 rounded-xl md:rounded-2xl transition-all shadow-sm">
-							<p class="text-[12px] md:text-xs font-black text-cyan-800 uppercase tracking-tighter md:tracking-wider mb-1"> Temp. fermentacji </p>
-							<div class="flex items-baseline">
-								<span class="text-xl md:text-3xl font-black text-cyan-950"> {{ $recipe->fermentation_temperature ?? '—' }} </span>
-								<span class="ml-1 text-sm md:text-xl font-bold text-cyan-700"> °C </span>
+						<div class="relative group p-2 md:p-3 bg-cyan-100 border border-cyan-300 rounded-xl md:rounded-2xl transition-all shadow-sm"
+							x-data="{ editing: false }">
+							<div class="flex items-center justify-between mb-0.5">
+								<p class="text-[12px] md:text-xs font-black text-cyan-800 uppercase tracking-tighter md:tracking-wider">Temp. fermentacji</p>
+								<button type="button" x-show="!editing" @click="editing = true"
+										class="no-print text-[10px] font-black uppercase text-cyan-800 hover:underline">Edytuj</button>
 							</div>
+
+							<div x-show="!editing" class="flex items-baseline">
+								<span class="text-lg md:text-2xl font-black text-cyan-950">{{ $recipe->fermentation_temperature ?? '—' }}</span>
+								<span class="ml-1 text-sm md:text-xl font-bold text-cyan-700">°C</span>
+							</div>
+
+							<form x-show="editing" x-cloak method="POST" action="{{ route('recipe.parameter', $recipe) }}" class="space-y-2">
+								@csrf
+								@method('PATCH')
+								<input type="hidden" name="field" value="fermentation_temperature">
+								<div class="flex items-center gap-1">
+									<input type="number" name="value" step="0.1" min="-5" max="50"
+										   value="{{ $recipe->fermentation_temperature }}"
+										   class="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm shadow-sm">
+									<span class="text-xs font-bold text-cyan-700">°C</span>
+								</div>
+								<div class="flex gap-2">
+									<button type="submit" class="bg-cyan-600 hover:bg-cyan-700 text-white text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Zapisz</button>
+									<button type="button" @click="editing = false" class="bg-white border border-gray-300 text-gray-600 text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Anuluj</button>
+								</div>
+							</form>
+						</div>
+
+						<div class="relative group p-2 md:p-3 bg-sky-100 border border-sky-300 rounded-xl md:rounded-2xl transition-all shadow-sm"
+							x-data="{ editing: false }">
+							<div class="flex items-center justify-between mb-0.5">
+								<p class="text-[12px] md:text-xs font-black text-sky-800 uppercase tracking-tighter md:tracking-wider">Temp. wody lodowej po zadaniu</p>
+								<button type="button" x-show="!editing" @click="editing = true"
+										class="no-print text-[10px] font-black uppercase text-sky-800 hover:underline">Edytuj</button>
+							</div>
+
+							<div x-show="!editing" class="flex items-baseline">
+								<span class="text-lg md:text-2xl font-black text-sky-950">{{ $recipe->ice_water_temperature ?? '—' }}</span>
+								<span class="ml-1 text-sm md:text-xl font-bold text-sky-700">°C</span>
+							</div>
+
+							<form x-show="editing" x-cloak method="POST" action="{{ route('recipe.parameter', $recipe) }}" class="space-y-2">
+								@csrf
+								@method('PATCH')
+								<input type="hidden" name="field" value="ice_water_temperature">
+								<div class="flex items-center gap-1">
+									<input type="number" name="value" step="0.1" min="-5" max="50"
+										   value="{{ $recipe->ice_water_temperature }}"
+										   class="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm shadow-sm">
+									<span class="text-xs font-bold text-sky-700">°C</span>
+								</div>
+								<div class="flex gap-2">
+									<button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Zapisz</button>
+									<button type="button" @click="editing = false" class="bg-white border border-gray-300 text-gray-600 text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Anuluj</button>
+								</div>
+							</form>
 						</div>
 
 					</div>

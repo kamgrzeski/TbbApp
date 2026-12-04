@@ -124,6 +124,25 @@ class RecipeController extends Controller
         return back()->with('success', 'Pomiar BLG dodany!');
     }
 
+    public function updateParameter(Request $request, Recipe $recipe)
+    {
+        $rules = [
+            'blg' => ['required', 'numeric', 'min:0', 'max:100'],
+            'yeast_pitch_temperature' => ['nullable', 'numeric', 'between:-5,50'],
+            'fermentation_temperature' => ['nullable', 'numeric', 'between:-5,50'],
+            'ice_water_temperature' => ['nullable', 'numeric', 'between:-5,50'],
+        ];
+
+        $field = $request->input('field');
+        abort_unless(array_key_exists($field, $rules), 422);
+
+        $validated = $request->validate(['value' => $rules[$field]]);
+
+        $recipe->update([$field => $validated['value']]);
+
+        return back()->with('success', 'Parametr warki został zaktualizowany!');
+    }
+
     public function update(Request $request, Recipe $recipe)
     {
         if ($recipe->mashed_at) {

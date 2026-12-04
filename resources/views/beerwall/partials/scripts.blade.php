@@ -91,7 +91,7 @@
                 row.innerHTML = `
                 ${badgeHtml}
                 ${endOverlay}
-                
+
                 <div class="mug">
                     <div class="beer-badge">${index + 1}</div>
                     <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -99,7 +99,7 @@
                         <path d="M42 22h6a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-6"/>
                     </svg>
                 </div>
-                
+
                 <div class="info">
                     <div class="name">
                         ${beer.beer_name}
@@ -107,18 +107,18 @@
                     </div>
                     <div class="beer-desc">${beer.beer_description || ''}</div>
                 </div>
-                
+
                 <div class="stats">
                     <div class="stat">
                         <div class="val">${beer.beer_blg}°</div>
                         <div class="lbl">Blg</div>
                     </div>
                     <div class="stat">
-                        <div class="val">${beer.beer_alc}%</div>
+                        <div class="val">~${beer.beer_alc}%</div>
                         <div class="lbl">Alk.</div>
                     </div>
                 </div>
-                
+
                 <div class="prices">
                     <div class="price">
                         <span class="vol">0.25L</span>
