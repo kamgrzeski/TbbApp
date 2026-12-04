@@ -465,7 +465,7 @@
 						<div class="relative group p-2 md:p-3 bg-sky-100 border border-sky-300 rounded-xl md:rounded-2xl transition-all shadow-sm"
 							x-data="{ editing: false }">
 							<div class="flex items-center justify-between mb-0.5">
-								<p class="text-[12px] md:text-xs font-black text-sky-800 uppercase tracking-tighter md:tracking-wider">Temp. wody lodowej po zadaniu</p>
+								<p class="text-[12px] md:text-xs font-black text-sky-800 uppercase tracking-tighter md:tracking-wider">Temp. wody lodowej po zakończeniu</p>
 								<button type="button" x-show="!editing" @click="editing = true"
 										class="no-print text-[10px] font-black uppercase text-sky-800 hover:underline">Edytuj</button>
 							</div>
