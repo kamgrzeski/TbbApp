@@ -86,10 +86,12 @@
 							Drukuj (widok A4)
 						</a>
 
+						@unless($recipe->mashed_at)
 						<a href="{{ route('recipe.excise-email', $recipe) }}"
 						   class="block px-4 py-3 text-sm font-medium text-purple-700 hover:bg-gray-50">
 							Generuj e-mail akcyzowy
 						</a>
+						@endunless
 
 						<a href="{{ route('recipe.index') }}"
 						   class="block px-4 py-3 text-sm font-medium text-gray-500 hover:bg-gray-50">
@@ -124,10 +126,12 @@
 					Drukuj (Widok A4)
 				</a>
 
+				@unless($recipe->mashed_at)
 				<a href="{{ route('recipe.excise-email', $recipe) }}"
 				   class="inline-flex items-center px-4 py-2 bg-purple-600 border border-transparent rounded-lg font-semibold text-xs text-white uppercase tracking-widest hover:bg-purple-700 shadow-md transition">
 					Generuj e-mail akcyzowy
 				</a>
+				@endunless
 
 				<a href="{{ route('recipe.index') }}"
 				   class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-lg font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition">
@@ -177,7 +181,7 @@
 				<div class="p-6">
 					<div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6 text-center">
 
-						<div class="p-4 border rounded-xl {{ $recipe->mashed_at ? 'bg-orange-50 border-orange-200' : 'bg-gray-50 border-dashed' }}">
+						<div class="p-2 md:p-3 border rounded-xl h-full {{ $recipe->mashed_at ? 'bg-orange-50 border-orange-200' : 'bg-gray-50 border-dashed' }}">
 								<p class="text-[12px] font-bold text-gray-400 uppercase mb-2">Zasyp</p>
 								@if($recipe->mashed_at)
 									<p class="text-orange-700 font-black text-lg leading-none">{{ $recipe->mashed_at->format('d.m.Y H:i') }}</p>
@@ -199,7 +203,7 @@
 								@endif
 							</div>
 
-							<div class="p-4 border rounded-xl {{ $recipe->yeast_pitched_at ? 'bg-amber-50 border-amber-200' : 'bg-gray-50 border-dashed' }}">
+							<div class="p-2 md:p-3 border rounded-xl h-full {{ $recipe->yeast_pitched_at ? 'bg-amber-50 border-amber-200' : 'bg-gray-50 border-dashed' }}">
 							<p class="text-[12px] font-bold text-gray-400 uppercase mb-2">Zadanie drożdży</p>
 							@if($recipe->yeast_pitched_at)
 								<p class="text-amber-700 font-black text-lg leading-none">{{ $recipe->yeast_pitched_at->format('d.m.Y H:i') }}</p>
@@ -212,7 +216,7 @@
 							@endif
 						</div>
 
-						<div class="p-4 border rounded-xl {{ $recipe->primary_fermentation_start ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-dashed' }}">
+						<div class="p-2 md:p-3 border rounded-xl h-full {{ $recipe->primary_fermentation_start ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-dashed' }}">
 							<p class="text-[12px] font-bold text-gray-400 uppercase mb-2">Fermentacja burzliwa</p>
 							@if($recipe->primary_fermentation_start)
 								<p class="text-blue-700 font-black text-lg leading-none">{{ $recipe->primary_fermentation_start->format('d.m.Y H:i') }}</p>
@@ -232,7 +236,7 @@
 							@endif
 						</div>
 
-						<div class="p-4 border rounded-xl {{ $recipe->secondary_fermentation_start ? 'bg-purple-50 border-purple-200' : 'bg-gray-50 border-dashed' }}">
+						<div class="p-2 md:p-3 border rounded-xl h-full {{ $recipe->secondary_fermentation_start ? 'bg-purple-50 border-purple-200' : 'bg-gray-50 border-dashed' }}">
 							<p class="text-[12px] font-bold text-gray-400 uppercase mb-2">Fermentacja cicha</p>
 							@if($recipe->secondary_fermentation_start)
 								<p class="text-purple-700 font-black text-lg leading-none">{{ $recipe->secondary_fermentation_start->format('d.m.Y H:i') }}</p>
@@ -257,7 +261,7 @@
 							@endif
 						</div>
 
-						<div class="p-4 border rounded-xl {{ $recipe->finished_at ? 'bg-green-50 border-green-200' : 'bg-gray-50 border-dashed' }}">
+						<div class="p-2 md:p-3 border rounded-xl h-full {{ $recipe->finished_at ? 'bg-green-50 border-green-200' : 'bg-gray-50 border-dashed' }}">
 							<p class="text-[12px] font-bold text-gray-400 uppercase mb-2">Koniec</p>
 							@if($recipe->finished_at)
 								<p class="text-green-700 font-black text-lg leading-none">{{ $recipe->finished_at->format('d.m.Y H:i') }}</p>
@@ -604,6 +608,13 @@
 								</tr>
 							@endforeach
 							</tbody>
+						<tfoot class="bg-gray-50">
+						<tr>
+							<td class="px-6 py-3 text-right text-xs font-bold text-gray-500 uppercase">Suma Warka {{ $batch }}:</td>
+							<td class="px-6 py-3 font-black text-gray-900">{{ $hops->sum('amount') }} g</td>
+							<td colspan="2" class="px-6 py-3 text-sm text-amber-700 font-bold italic">Łącznie odmian: {{ $hops->count() }} szt.</td>
+						</tr>
+						</tfoot>
 						</table>
 					</div>
 				</div>
