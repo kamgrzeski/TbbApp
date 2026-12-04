@@ -360,6 +360,39 @@
 								</div>
 							</form>
 						</div>
+						</div>
+						<div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 mt-2 md:mt-3">
+
+						<div class="relative group p-2 md:p-3 bg-orange-100 border border-orange-300 rounded-xl md:rounded-2xl transition-all shadow-sm"
+							x-data="{ editing: false }">
+							<div class="flex items-center justify-between mb-0.5">
+								<p class="text-[12px] md:text-xs font-black text-orange-800 uppercase tracking-tighter md:tracking-wider">Temp. zacierania</p>
+								<button type="button" x-show="!editing" @click="editing = true"
+										class="no-print text-[10px] font-black uppercase text-orange-800 hover:underline">Edytuj</button>
+							</div>
+
+							<div x-show="!editing" class="flex items-baseline">
+								<span class="text-lg md:text-2xl font-black text-orange-950">{{ $recipe->mash_temperature ?? '—' }}</span>
+								<span class="ml-1 text-sm md:text-xl font-bold text-orange-700">°C</span>
+							</div>
+
+							<form x-show="editing" x-cloak method="POST" action="{{ route('recipe.parameter', $recipe) }}" class="space-y-2">
+								@csrf
+								@method('PATCH')
+								<input type="hidden" name="field" value="mash_temperature">
+								<div class="flex items-center gap-1">
+									<input type="number" name="value" step="0.1" min="-5" max="100"
+										   value="{{ $recipe->mash_temperature }}"
+										   class="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm shadow-sm">
+									<span class="text-xs font-bold text-orange-700">°C</span>
+								</div>
+								<div class="flex gap-2">
+									<button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Zapisz</button>
+									<button type="button" @click="editing = false" class="bg-white border border-gray-300 text-gray-600 text-[10px] font-bold py-0.5 px-1.5 rounded transition uppercase leading-tight">Anuluj</button>
+								</div>
+							</form>
+						</div>
+
 
 						<div class="relative group p-2 md:p-3 bg-purple-100 border border-purple-300 rounded-xl md:rounded-2xl transition-all shadow-sm"
 							x-data="{ editing: false }">

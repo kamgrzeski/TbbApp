@@ -131,6 +131,7 @@ class RecipeController extends Controller
             'yeast_pitch_temperature' => ['nullable', 'numeric', 'between:-5,50'],
             'fermentation_temperature' => ['nullable', 'numeric', 'between:-5,50'],
             'ice_water_temperature' => ['nullable', 'numeric', 'between:-5,50'],
+            'mash_temperature' => ['nullable', 'numeric', 'between:-5,100'],
         ];
 
         $field = $request->input('field');
